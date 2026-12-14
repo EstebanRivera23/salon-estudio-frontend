@@ -24,7 +24,7 @@ const ACCESS_ROUTES = new Set(['/', '/ingresar', '/registro', '/registro/google-
 
 const workspaceTitleMap: Record<string, string> = {
   '/panel': 'Inicio',
-  '/salas': 'Mis salones',
+  '/salas': 'Mis salas',
   '/perfil': 'Perfil',
 };
 
@@ -37,7 +37,7 @@ type SetRoomTopbarTitle = (pathname: string, title: string | null) => void;
 
 const RoomTopbarContext = createContext<SetRoomTopbarTitle>(() => {});
 
-/** Permite a la vista de sala fijar «Mi salón» (anfitrión) o el nombre real (invitado) en la barra superior. */
+/** Permite a la vista de sala fijar «Mi sala» (anfitrión) o el nombre real (invitado) en la barra superior. */
 export function useRoomTopbarTitle(): SetRoomTopbarTitle {
   return useContext(RoomTopbarContext);
 }
@@ -92,7 +92,7 @@ function WorkspaceLayout({ theme, toggleTheme, user, onLogout }: WorkspaceLayout
     roomTopbar && roomTopbar.pathname === location.pathname ? roomTopbar.title : null;
 
   const currentWorkspaceTitle = isMisSalasView
-    ? 'Mis salones'
+    ? 'Mis salas'
     : isRoomRoute
       ? activeRoomTopbar
       : workspaceTitleMap[location.pathname] ?? 'Salón de Estudio';
@@ -111,7 +111,7 @@ function WorkspaceLayout({ theme, toggleTheme, user, onLogout }: WorkspaceLayout
     },
     {
       to: '/salas',
-      label: 'Mis salones',
+      label: 'Mis salas',
       icon: LayoutGrid,
       active: location.pathname === '/salas' || isMisSalasView,
     },
@@ -455,13 +455,15 @@ function PublicLayout({
               aria-pressed={motionPaused}
               aria-label={motionPaused ? 'Reanudar fondo' : 'Pausar fondo'}
               title={motionPaused ? 'Reanudar fondo' : 'Pausar fondo'}
-              className={`${floatingButtonClass} min-w-[44px] w-11 !px-0 justify-center`}
+              className={floatingButtonClass}
             >
+              {/* S6-C03 · H6: el nombre se ve también en celular, no solo al pasar el mouse. */}
               {motionPaused ? (
-                <Play className="w-4 h-4" aria-hidden="true" />
+                <Play className="w-3.5 h-3.5" aria-hidden="true" />
               ) : (
-                <Pause className="w-4 h-4" aria-hidden="true" />
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
               )}
+              <span>{motionPaused ? 'Reanudar fondo' : 'Pausar fondo'}</span>
             </button>
           )}
 

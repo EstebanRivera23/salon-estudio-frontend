@@ -251,7 +251,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       expect(screen.queryByText(/0 en línea/i)).not.toBeInTheDocument();
     });
 
-    it('muestra error «No pudimos cargar tus salas.» con «Reintentar» ante 500 en Mis salones y lista las salas al recuperar', async () => {
+    it('muestra error «No pudimos cargar tus salas.» con «Reintentar» ante 500 en Mis salas y lista las salas al recuperar', async () => {
       const user = userEvent.setup();
       const fetchMock = vi
         .fn()
@@ -272,7 +272,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
-    it('no lista las salas en Inicio (/panel): viven solo en Mis salones', async () => {
+    it('no lista las salas en Inicio (/panel): viven solo en Mis salas', async () => {
       vi.stubGlobal(
         'fetch',
         vi.fn().mockResolvedValue(jsonResponse({ salas: sampleRooms }, 200))
@@ -288,7 +288,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       expect(screen.queryByRole('list', { name: /Tus salas creadas/i })).not.toBeInTheDocument();
     });
 
-    it('renderiza las salas en Mis salones (/salas) cuando existen', async () => {
+    it('renderiza las salas en Mis salas (/salas) cuando existen', async () => {
       vi.stubGlobal(
         'fetch',
         vi.fn().mockResolvedValue(jsonResponse({ salas: sampleRooms }, 200))
@@ -323,7 +323,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       const nav = await screen.findByRole('navigation', { name: /Navegación principal/i });
 
       // Primera visita a /salas con hasLoaded === false: muestra esqueleto mientras la carga inicial sigue pendiente
-      await user.click(within(nav).getByRole('link', { name: /^Mis salones$/i }));
+      await user.click(within(nav).getByRole('link', { name: /^Mis salas$/i }));
       await waitFor(() => {
         expect(getPathname()).toBe('/salas');
       });
@@ -349,7 +349,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       });
 
       // Vuelve a /salas: nunca parpadea «Cargando tus salas» aunque el fetch en segundo plano esté pendiente
-      await user.click(within(nav).getByRole('link', { name: /^Mis salones$/i }));
+      await user.click(within(nav).getByRole('link', { name: /^Mis salas$/i }));
       await waitFor(() => {
         expect(getPathname()).toBe('/salas');
       });
@@ -403,8 +403,8 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
     });
   });
 
-  describe('Mis salones (/salas): carga, vacío, error con Reintentar, tarjetas y Copiar ID', () => {
-    it('muestra esqueleto de carga con aria-busy="true" mientras GET /api/salas/mias está pendiente y estado vacío «Todavía no tienes salones»', async () => {
+  describe('Mis salas (/salas): carga, vacío, error con Reintentar, tarjetas y Copiar ID', () => {
+    it('muestra esqueleto de carga con aria-busy="true" mientras GET /api/salas/mias está pendiente y estado vacío «Todavía no tienes salas»', async () => {
       const pending = createDeferred<Response>();
       vi.stubGlobal(
         'fetch',
@@ -416,13 +416,13 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       await waitFor(() => {
         expect(container.querySelector('[aria-busy="true"]')).toBeInTheDocument();
       });
-      expect(screen.getByRole('heading', { name: /^Mis salones$/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /^Mis salas$/i })).toBeInTheDocument();
       expect(screen.getByText('Cargando tus salas')).toBeInTheDocument();
 
       pending.resolve(jsonResponse({ salas: [] }));
 
       expect(
-        await screen.findByRole('heading', { name: 'Todavía no tienes salones' })
+        await screen.findByRole('heading', { name: 'Todavía no tienes salas' })
       ).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /Ir a Inicio/i })).toHaveAttribute('href', '/panel');
       expect(screen.queryByText(/0 en línea/i)).not.toBeInTheDocument();
@@ -464,9 +464,9 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       const { getPathname } = renderAuthenticatedApp('/salas');
 
       expect(await screen.findByText('Cálculo II')).toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: 'Mis salones', level: 1 })).toBeInTheDocument();
-      expect(screen.getAllByText('Mis salones')).toHaveLength(2);
-      expect(screen.getByRole('link', { name: /^Mis salones$/i })).toHaveAttribute(
+      expect(screen.getByRole('heading', { name: 'Mis salas', level: 1 })).toBeInTheDocument();
+      expect(screen.getAllByText('Mis salas')).toHaveLength(2);
+      expect(screen.getByRole('link', { name: /^Mis salas$/i })).toHaveAttribute(
         'aria-current',
         'page'
       );
@@ -767,7 +767,15 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       expect(await screen.findByRole('heading', { name: 'Estudio Marea' })).toBeInTheDocument();
       expect(screen.getByText('Sala creada')).toBeInTheDocument();
       expect(screen.getByText('Anfitrión')).toBeInTheDocument();
-    });
+
+      // S6-C03 · H8: el aviso «Sala creada» se cierra solo a los 5 segundos.
+      await waitFor(
+        () => {
+          expect(screen.queryByText('Sala creada')).not.toBeInTheDocument();
+        },
+        { timeout: 7000 }
+      );
+    }, 15000);
 
     it('envía ambiente green y ninguno limpiamente en POST /api/salas según la tarjeta elegida', async () => {
       const user = userEvent.setup();
@@ -1014,7 +1022,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
 
       expect(await screen.findByRole('heading', { name: 'Cálculo II' })).toBeInTheDocument();
       const topbar = screen.getByRole('banner');
-      expect(within(topbar).getByText('Mi salón')).toBeInTheDocument();
+      expect(within(topbar).getByText('Mi sala')).toBeInTheDocument();
       expect(screen.queryByText('Sala colaborativa')).not.toBeInTheDocument();
       expect(screen.getByText('sala-alpha')).toBeInTheDocument();
 
@@ -1106,6 +1114,10 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       // Salir de la sala vuelve a /panel
       const leaveLink = screen.getByRole('link', { name: /Salir de la sala/i });
       expect(leaveLink).toHaveAttribute('href', '/panel');
+      // S6-C03 · H5: «Eliminar» y «Salir de la sala» ya no se ven iguales (salir no es rojo).
+      const deleteBtn = screen.getByRole('button', { name: /^Eliminar$/i });
+      expect(leaveLink.className).not.toMatch(/7f1d1d|b91c1c/);
+      expect(deleteBtn.className).toMatch(/f87171|b91c1c/);
       await user.click(leaveLink);
 
       await waitFor(() => {
@@ -1218,6 +1230,27 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       await waitFor(() => {
         expect(getPathname()).toBe('/panel');
       });
+    });
+
+    it('S6-C03 · H9: la sala que no existe muestra un título visible, qué hacer y el enlace «Ver Mis salas»', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (input: RequestInfo | URL) => {
+          const url = String(input);
+          if (url.endsWith('/api/salas/mias')) {
+            return jsonResponse({ salas: [] }, 200);
+          }
+          return jsonResponse({ error: 'Esta sala no existe o fue eliminada.' }, 404);
+        })
+      );
+
+      renderAuthenticatedApp('/salas/id-mal-escrito');
+
+      const heading = await screen.findByRole('heading', { name: 'No encontramos esta sala' });
+      expect(heading).not.toHaveClass('sr-only');
+      expect(screen.getByText(/Revisa que el ID esté bien escrito/)).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Ver Mis salas' })).toHaveAttribute('href', '/salas');
+      expect(screen.getByRole('link', { name: /Volver a Inicio/i })).toHaveAttribute('href', '/panel');
     });
   });
 
@@ -1376,7 +1409,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
   });
 
   describe('Auditoría automática de accesibilidad (vitest-axe)', () => {
-    it('no reporta violaciones en Inicio ni en Mis salones vacía o con salas', async () => {
+    it('no reporta violaciones en Inicio ni en Mis salas vacía o con salas', async () => {
       vi.stubGlobal(
         'fetch',
         vi
@@ -1394,7 +1427,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
       unmount();
 
       const { container: emptyContainer, unmount: unmountEmpty } = renderAuthenticatedApp('/salas');
-      expect(await screen.findByText('Todavía no tienes salones')).toBeInTheDocument();
+      expect(await screen.findByText('Todavía no tienes salas')).toBeInTheDocument();
       expect(await axe(emptyContainer)).toHaveNoViolations();
       unmountEmpty();
 
@@ -1433,7 +1466,7 @@ describe('Salas propias, gestión US-07 y ambiente sonoro', () => {
 
       const { container: emptyContainer, unmount } = renderAuthenticatedApp('/salas');
       expect(
-        await screen.findByRole('heading', { name: 'Todavía no tienes salones' })
+        await screen.findByRole('heading', { name: 'Todavía no tienes salas' })
       ).toBeInTheDocument();
       expect(await axe(emptyContainer)).toHaveNoViolations();
       unmount();

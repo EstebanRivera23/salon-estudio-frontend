@@ -336,9 +336,10 @@ export function RoomBar({
             type="button"
             onClick={onDelete}
             className={`min-h-[44px] px-3 py-2 rounded-xl border text-[13px] font-semibold inline-flex items-center gap-1.5 active:scale-[0.96] transition-[transform,background-color] duration-150 motion-reduce:transition-none motion-reduce:active:scale-100 ${
+              // S6-C03 · H5: «Eliminar» solo con borde rojo, sin fondo, para no confundirlo con «Salir de la sala».
               isDarkBar
-                ? 'border-[#f87171] bg-[#450a0a]/65 text-[#fecaca] hover:bg-[#7f1d1d]/80'
-                : 'border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c] hover:bg-[#fee2e2]'
+                ? 'border-[#f87171] bg-transparent text-[#fecaca] hover:bg-[#450a0a]/60'
+                : 'border-[#b91c1c] bg-white text-[#b91c1c] hover:bg-[#fef2f2]'
             }`}
           >
             <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -410,11 +411,8 @@ export function RoomBar({
             }
             onExit?.();
           }}
-          className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-[13px] font-bold inline-flex items-center gap-1.5 active:scale-[0.96] transition-[transform,background-color] duration-150 motion-reduce:transition-none motion-reduce:active:scale-100 ${
-            isDarkBar
-              ? 'border-[#fca5a5] bg-[#7f1d1d]/80 text-[#fef2f2] hover:bg-[#991b1b]'
-              : 'border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c] hover:bg-[#fee2e2]'
-          }`}
+          // S6-C03 · H5: salir no borra nada, así que va neutro y al final de la barra.
+          className={`ml-auto min-h-[44px] px-3.5 py-2 rounded-xl border text-[13px] font-bold inline-flex items-center gap-1.5 active:scale-[0.96] transition-[transform,background-color] duration-150 motion-reduce:transition-none motion-reduce:active:scale-100 ${iconBtnBase}`}
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Salir de la sala</span>

@@ -121,4 +121,14 @@ describe('Voz de Tuga: frases sin repetir entre portada e Inicio', () => {
     const { phrase } = selectTugaPhrase('bienvenida', at(9));
     expect(TUGA_SLOTS[1].phrases.map((p) => p.fullText)).toContain(phrase.fullText);
   });
+
+  it('S6-C03 · H4: Tuga habla de «tú» en todas sus frases (sin «Escogé» ni «vos»)', () => {
+    const todas = [
+      ...TUGA_SLOTS.flatMap((slot) => slot.phrases.map((p) => p.fullText)),
+      ...Object.values(TUGA_INICIO_PHRASES).flatMap((ps) => ps.map((p) => p.fullText)),
+    ];
+    for (const frase of todas) {
+      expect(frase).not.toMatch(/\b[Vv]os\b|Escogé|escogé|decidís|prometé|Elegí|mirés|\bsos\b/);
+    }
+  });
 });
