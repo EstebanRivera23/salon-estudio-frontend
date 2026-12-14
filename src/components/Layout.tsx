@@ -366,7 +366,9 @@ function WorkspaceLayout({ theme, toggleTheme, user, onLogout }: WorkspaceLayout
         >
           <RoomTopbarContext.Provider value={setRoomTopbarTitle}>
             {isRoomRoute ? (
-              <div className="flex-1 min-h-0 flex flex-col w-full">
+              // S6 · La sala crece con su contenido y el panel hace scroll en pantallas bajitas
+              // (antes los controles de micrófono y cámara quedaban cortados sin poder bajar).
+              <div className="flex-1 shrink-0 flex flex-col w-full">
                 <Outlet />
               </div>
             ) : (
