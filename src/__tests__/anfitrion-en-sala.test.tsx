@@ -37,7 +37,7 @@ describe('SDECG6-55 · Anfitrión en sala, actualización y eliminación en vivo
     vi.restoreAllMocks();
   });
 
-  it('el anfitrión ve «Renombrar» y «Eliminar», ve «Mi salón» en la barra superior y puede renombrar la sala', async () => {
+  it('el anfitrión ve «Renombrar» y «Eliminar», ve «Mi sala» en la barra superior y puede renombrar la sala', async () => {
     const user = userEvent.setup();
     const { conexion, container } = renderConTiempoReal('/salas/ABCD1234', {
       usuario: ana,
@@ -48,7 +48,7 @@ describe('SDECG6-55 · Anfitrión en sala, actualización y eliminación en vivo
     await waitFor(() => expect(conexion.cuantas('sala:unirse')).toBe(1));
 
     const topbar = screen.getByRole('banner');
-    expect(within(topbar).getByText('Mi salón')).toBeInTheDocument();
+    expect(within(topbar).getByText('Mi sala')).toBeInTheDocument();
 
     const renameBtn = screen.getByRole('button', { name: 'Renombrar' });
     const deleteBtn = screen.getByRole('button', { name: 'Eliminar' });
@@ -76,7 +76,7 @@ describe('SDECG6-55 · Anfitrión en sala, actualización y eliminación en vivo
         screen.getByRole('heading', { name: 'Cálculo II · taller final' })
       ).toBeInTheDocument();
       expect(document.title).toBe('Cálculo II · taller final · Tuga - Salón de Estudio');
-      expect(within(screen.getByRole('banner')).getByText('Mi salón')).toBeInTheDocument();
+      expect(within(screen.getByRole('banner')).getByText('Mi sala')).toBeInTheDocument();
     });
   });
 
@@ -134,7 +134,7 @@ describe('SDECG6-55 · Anfitrión en sala, actualización y eliminación en vivo
     expect(screen.queryByText('El anfitrión eliminó esta sala')).not.toBeInTheDocument();
   });
 
-  it('el invitado no ve «Renombrar» ni «Eliminar», no parpadea «Mi salón» al cargar y ve el nombre de la sala en la barra superior', async () => {
+  it('el invitado no ve «Renombrar» ni «Eliminar», no parpadea «Mi sala» al cargar y ve el nombre de la sala en la barra superior', async () => {
     let resolveRoom!: (res: Response) => void;
     const roomPromise = new Promise<Response>((res) => {
       resolveRoom = res;
@@ -159,9 +159,9 @@ describe('SDECG6-55 · Anfitrión en sala, actualización y eliminación en vivo
       anfitrionUid: 'u-ana',
     });
 
-    // Mientras carga la sala, la barra superior no debe mostrar «Mi salón» ni datos falsos.
+    // Mientras carga la sala, la barra superior no debe mostrar «Mi sala» ni datos falsos.
     const topbarWhileLoading = screen.getByRole('banner');
-    expect(within(topbarWhileLoading).queryByText('Mi salón')).not.toBeInTheDocument();
+    expect(within(topbarWhileLoading).queryByText('Mi sala')).not.toBeInTheDocument();
 
     await act(async () => {
       resolveRoom(jsonResponse(salaDeAna));
@@ -170,7 +170,7 @@ describe('SDECG6-55 · Anfitrión en sala, actualización y eliminación en vivo
 
     expect(await screen.findByRole('heading', { name: 'Cálculo II' })).toBeInTheDocument();
     const topbar = screen.getByRole('banner');
-    expect(within(topbar).queryByText('Mi salón')).not.toBeInTheDocument();
+    expect(within(topbar).queryByText('Mi sala')).not.toBeInTheDocument();
     expect(within(topbar).getByText('Cálculo II')).toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /Renombrar/i })).not.toBeInTheDocument();

@@ -213,6 +213,16 @@ export function RoomPage() {
   const realtime = useRoomRealtime(room?.id, user?.uid, Boolean(room));
   const codigoErrorConexion = realtime.errorConexion?.codigo;
 
+  // S6-C03 · H8: el aviso «Sala creada» se cierra solo a los 5 segundos.
+  const avisoCreadaVisible = Boolean(
+    locationState?.justCreated && id && bannerDismissedForId !== id
+  );
+  useEffect(() => {
+    if (!avisoCreadaVisible || !id) return;
+    const timer = window.setTimeout(() => setBannerDismissedForId(id), 5000);
+    return () => window.clearTimeout(timer);
+  }, [avisoCreadaVisible, id]);
+
   // Servidores STUN/TURN para el video (TS-03). Mientras cargan es `undefined`.
   const [iceServers, setIceServers] = useState<RTCIceServer[] | null | undefined>(undefined);
   const salaConIce = room?.id;
@@ -352,7 +362,7 @@ export function RoomPage() {
       setRoomTopbarTitle(currentPathname, null);
       return;
     }
-    setRoomTopbarTitle(currentPathname, isHost ? 'Mi salón' : room.nombre);
+    setRoomTopbarTitle(currentPathname, isHost ? 'Mi sala' : room.nombre);
     return () => {
       setRoomTopbarTitle(currentPathname, null);
     };
@@ -544,6 +554,7 @@ export function RoomPage() {
   }
 
   if (errorKind === 'not-found' || !room || realtime.salaNoEncontrada) {
+    // S6-C03 · H9 (gravedad 3): la sala que no existe dice qué pasó y cómo seguir.
     return (
       <section
         aria-labelledby="room-not-found-heading"
@@ -551,8 +562,8 @@ export function RoomPage() {
           theme
         )}`}
       >
-        <h1 id="room-not-found-heading" className="sr-only">
-          Sala no encontrada
+        <h1 id="room-not-found-heading" className="text-2xl font-extrabold text-balance">
+          No encontramos esta sala
         </h1>
         <div
           role="alert"
@@ -563,7 +574,11 @@ export function RoomPage() {
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span className="text-pretty">Esta sala no existe o fue eliminada.</span>
         </div>
-        <div>
+        <p className="text-sm text-pretty">
+          Revisa que el ID esté bien escrito o pídele a quien creó la sala que te lo comparta de
+          nuevo. También puedes crear una sala nueva desde Inicio.
+        </p>
+        <div className="flex flex-wrap gap-3">
           <Link
             to="/panel"
             className={`${getPrimaryCtaClasses(
@@ -573,14 +588,15 @@ export function RoomPage() {
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Volver a Inicio</span>
           </Link>
+          <Link to="/salas" className={`${getSecondaryBtnClasses(theme)} !min-h-[44px]`}>
+            <span>Ver Mis salas</span>
+          </Link>
         </div>
       </section>
     );
   }
 
-  const showCreatedBanner = Boolean(
-    locationState?.justCreated && id && bannerDismissedForId !== id
-  );
+  const showCreatedBanner = avisoCreadaVisible;
   const bgSrc = ROOM_BACKGROUNDS[room.ambiente];
   const scrimStyle = getRoomScrimStyle(room.ambiente, isDark);
 

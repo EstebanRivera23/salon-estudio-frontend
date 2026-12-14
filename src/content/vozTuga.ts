@@ -24,7 +24,7 @@ export interface TugaTimeSlot {
   phrases: TugaPhrase[];
 }
 
-export const TUGA_ENTER_STATUS = 'Shhh… entrando al salón.';
+export const TUGA_ENTER_STATUS = 'Shhh… entrando a la sala.';
 
 export const TUGA_SLOTS: TugaTimeSlot[] = [
   {
@@ -34,8 +34,8 @@ export const TUGA_SLOTS: TugaTimeSlot[] = [
     maxHour: 8,
     phrases: [
       {
-        fullText: '¿Vos madrugando a estudiar? Ni el gallo, parce.',
-        segments: [{ text: '¿Vos madrugando a estudiar? Ni el gallo, parce.' }],
+        fullText: '¿Tú madrugando a estudiar? Ni el gallo, parce.',
+        segments: [{ text: '¿Tú madrugando a estudiar? Ni el gallo, parce.' }],
       },
       {
         fullText: 'Uy, juicioso desde temprano. ¿O es que no dormiste?',
@@ -58,8 +58,8 @@ export const TUGA_SLOTS: TugaTimeSlot[] = [
     maxHour: 12,
     phrases: [
       {
-        fullText: 'Buenos días. El tinto ya hizo su parte, ahora te toca a vos.',
-        segments: [{ text: 'Buenos días. El tinto ya hizo su parte, ahora te toca a vos.' }],
+        fullText: 'Buenos días. El tinto ya hizo su parte, ahora te toca a ti.',
+        segments: [{ text: 'Buenos días. El tinto ya hizo su parte, ahora te toca a ti.' }],
       },
       {
         fullText: 'Pilas pues: café en mano y a darle.',
@@ -126,8 +126,8 @@ export const TUGA_SLOTS: TugaTimeSlot[] = [
         segments: [{ text: 'Buenas noches. Nada de series hasta terminar, ¿oíste?' }],
       },
       {
-        fullText: 'La noche es joven y vos con los apuntes. Bien ahí.',
-        segments: [{ text: 'La noche es joven y vos con los apuntes. Bien ahí.' }],
+        fullText: 'La noche es joven y tú con los apuntes. Bien ahí.',
+        segments: [{ text: 'La noche es joven y tú con los apuntes. Bien ahí.' }],
       },
       {
         fullText: 'Last call para estudiar antes de que te gane el sueño.',
@@ -151,10 +151,10 @@ export const TUGA_SLOTS: TugaTimeSlot[] = [
       },
       {
         fullText:
-          'A esta hora solo estudian los valientes y los que dejaron todo para el final. ¿Cuál sos vos?',
+          'A esta hora solo estudian los valientes y los que dejaron todo para el final. ¿Cuál eres tú?',
         segments: [
           {
-            text: 'A esta hora solo estudian los valientes y los que dejaron todo para el final. ¿Cuál sos vos?',
+            text: 'A esta hora solo estudian los valientes y los que dejaron todo para el final. ¿Cuál eres tú?',
           },
         ],
       },
@@ -176,33 +176,33 @@ const plain = (text: string): TugaPhrase => ({ fullText: text, segments: [{ text
 export const TUGA_INICIO_PHRASES: Record<TugaSlotId, TugaPhrase[]> = {
   madrugon: [
     plain('Madrugaste. Que no sea para mirar el techo.'),
-    plain('Ya que estás despierto, escogé sala.'),
+    plain('Ya que estás despierto, escoge sala.'),
     plain('El café todavía no hace efecto. La sala espera.'),
   ],
   manana: [
-    plain('Escogé sala antes de que se te pase la mañana.'),
+    plain('Escoge sala antes de que se te pase la mañana.'),
     plain('Una sala, un tema. No veinte pestañas.'),
-    plain('Mañana productiva o de pestañas abiertas. Vos decidís.'),
+    plain('Mañana productiva o de pestañas abiertas. Tú decides.'),
   ],
   almuerzo: [
     plain('Estudiar con la barriga llena: deporte extremo.'),
-    plain('Escogé rápido, que el sueño de las dos ya viene.'),
+    plain('Escoge rápido, que el sueño de las dos ya viene.'),
     plain('Digestión y estudio. Ambicioso, pero va.'),
   ],
   tarde: [
-    plain('La tarde se va volando. Escogé sala ya.'),
+    plain('La tarde se va volando. Escoge sala ya.'),
     plain('Una sala y el celular lejos. Solo eso.'),
     plain('Menos scroll, más sala.'),
   ],
   noche: [
-    plain('Escogé sala antes de que las series te escojan a vos.'),
-    plain('Elegí sala y no mirés el reloj.'),
+    plain('Escoge sala antes de que las series te escojan a ti.'),
+    plain('Elige sala y no mires el reloj.'),
     plain('Con calma, que la noche es larga… y el parcial también.'),
   ],
   trasnocho: [
     plain('A esta hora, mejor una sala tranquila.'),
-    plain('Escogé sala y prometé dormir después. Mentira, pero bueno.'),
-    plain('El trasnocho pesa menos con buena música. Escogé.'),
+    plain('Escoge sala y promete dormir después. Mentira, pero bueno.'),
+    plain('El trasnocho pesa menos con buena música. Escoge.'),
   ],
 };
 
