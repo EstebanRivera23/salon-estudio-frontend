@@ -4,6 +4,7 @@ import { ProtectedRoute, PublicAuthRoute } from './components/RouteGuards';
 import { AuthProvider, type AuthProviderProps } from './context/AuthContext';
 import { RoomsProvider } from './context/RoomsContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { AccessibilityStatementPage } from './pages/AccessibilityStatementPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { GoogleUsernamePage } from './pages/GoogleUsernamePage';
 import { LoginPage } from './pages/LoginPage';
@@ -45,6 +46,7 @@ export function App({ authOverrides }: AppProps = {}) {
               </Route>
 
               <Route path="/ayuda" element={<HelpPage />} />
+              <Route path="/accesibilidad" element={<AccessibilityStatementPage />} />
               <Route path="/base-tecnica" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
