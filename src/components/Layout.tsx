@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  Accessibility,
   ChevronLeft,
   ChevronRight,
   Home,
@@ -26,6 +27,7 @@ const workspaceTitleMap: Record<string, string> = {
   '/panel': 'Inicio',
   '/salas': 'Mis salas',
   '/perfil': 'Perfil',
+  '/accesibilidad': 'Accesibilidad',
 };
 
 interface RoomTopbarState {
@@ -224,6 +226,16 @@ function WorkspaceLayout({ theme, toggleTheme, user, onLogout }: WorkspaceLayout
         </nav>
 
         <div className="px-3 py-3 flex flex-col gap-1">
+          <Link
+            to="/accesibilidad"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={location.pathname === '/accesibilidad' ? 'page' : undefined}
+            title="Declaración de accesibilidad"
+            className={`${navItemBaseClass} ${navInactiveClass}`}
+          >
+            <Accessibility className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+            <span className={sidebarCollapsed ? 'md:sr-only' : ''}>Accesibilidad</span>
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}
@@ -519,6 +531,9 @@ function PublicLayout({
                 </NavLink>
                 <NavLink to="/ayuda" className={footerLinkClass}>
                   Ayuda
+                </NavLink>
+                <NavLink to="/accesibilidad" className={footerLinkClass}>
+                  Accesibilidad
                 </NavLink>
                 {!isAccessRoute && (
                   <NavLink to="/ingresar" className={footerLinkClass}>
