@@ -9,6 +9,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
   getGlassCardClasses,
+  getLinkClasses,
   getPrimaryCtaClasses,
   getSolidSurfaceClasses,
 } from '../utils/themeStyles';
@@ -193,6 +194,13 @@ export function HelpPage() {
       <p className={`text-pretty ${isDark ? 'text-[#cbd5e1]' : 'text-[#334155]'}`}>
         Guía de navegación por teclado (<kbd className="font-mono">Tab</kbd> y enlace «Saltar al
         contenido»), control para pausar la animación del mar y pegado habilitado en contraseñas.
+      </p>
+      <p className={`text-pretty ${isDark ? 'text-[#cbd5e1]' : 'text-[#334155]'}`}>
+        Lo que cumple Tuga en accesibilidad, sus limitaciones y cómo reportar una barrera están en la{' '}
+        <Link to="/accesibilidad" className={getLinkClasses(theme)}>
+          Declaración de accesibilidad
+        </Link>
+        .
       </p>
     </section>
   );
